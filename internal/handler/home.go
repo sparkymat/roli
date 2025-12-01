@@ -9,9 +9,10 @@ import (
 
 func Home() echo.HandlerFunc {
 	return func(c echo.Context) error {
+		token := getCSRFToken(c)
 
 		pageHTML := view.Home()
-		document := view.Layout(pageHTML)
+		document := view.BasicLayout(token, pageHTML)
 
 		return Render(c, http.StatusOK, document)
 	}
