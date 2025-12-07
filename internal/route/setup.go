@@ -3,11 +3,15 @@ package route
 import (
 	"net/http"
 
+	"github.com/gorilla/sessions"
+	"github.com/labstack/echo-contrib/session"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
+	"github.com/sparkymat/roli/internal/config"
+	"github.com/sparkymat/roli/internal/service/user"
 )
 
-func Setup(e *echo.Echo) {
+func Setup(e *echo.Echo, cfg *config.Service, userService *user.Service) {
 	e.GET("/health", func(c echo.Context) error {
 		return c.String(http.StatusOK, "Hello, World!")
 	})
@@ -23,6 +27,8 @@ func Setup(e *echo.Echo) {
 	app.Static("/images", "public/images")
 	app.Static("/fonts", "public/fonts")
 
+	app.Use(session.Middleware(sessions.NewCookieStore([]byte(cfg.SessionSecret()))))
+
 	registerAPIRoutes(app)
-	registerWebRoutes(app)
+	registerWebRoutes(app, cfg, userService)
 }

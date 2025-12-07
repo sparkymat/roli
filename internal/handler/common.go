@@ -1,12 +1,26 @@
 package handler
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/a-h/templ"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
+	"github.com/sparkymat/roli/internal/dbx"
 )
+
+type ConfigService interface {
+	DisableRegistration() bool
+	JWTSecret() string
+	ProxyAuthUsernameHeader() string
+	ProxyAuthNameHeader() string
+}
+
+type UserService interface {
+	CreateUser(ctx context.Context, name string, username string, encryptedPassword string) (dbx.User, error)
+	FetchUserByUsername(ctx context.Context, username string) (dbx.User, error)
+}
 
 func getCSRFToken(c echo.Context) string {
 	csrfTokenVal := c.Get(middleware.DefaultCSRFConfig.ContextKey)

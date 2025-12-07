@@ -1,0 +1,45 @@
+version: "2"
+linters:
+  default: all
+  disable:
+    - depguard
+    - nonamedreturns
+    - dupl
+    - exhaustruct
+    - varnamelen
+  settings:
+    cyclop:
+      max-complexity: 16
+    funlen:
+      lines: -1
+      statements: 30
+    lll:
+      line-length: 140
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: add-constant
+          arguments:
+            - allow-ints: "0,1,2"
+              allow-floats: "0.0,1.0,2.0"
+              allow-strs: '""'
+        - name: exported
+          disabled: true
+        - name: function-length
+          arguments: [30, 0]
+        - name: line-length-limit
+          arguments: [140]
+        - name: max-public-structs
+          disabled: true
+        - name: package-comments
+          disabled: true
+        - name: cognitive-complexity
+          arguments: [16]
+  exclusions:
+    rules:
+      - path-except: '(.+)_test.\.go'
+        linters:
+          - mnd
+          - revive
+          - err113
+          - maintidx
